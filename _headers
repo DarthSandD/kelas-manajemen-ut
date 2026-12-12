@@ -1,0 +1,32 @@
+# Kelas Manajemen UT di Cloudflare Pages.
+# Berkas JS dan CSS selalu diminta dengan ?v= nomor versi, jadi aman
+# disimpan lama di cache. HTML harus selalu segar supaya versi baru
+# langsung terbaca. Audio jarang berubah, cache sebulan.
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/styles.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/deep-data.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/audio/*
+  Cache-Control: public, max-age=2592000
+
+/uas/*
+  Cache-Control: public, max-age=3600
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

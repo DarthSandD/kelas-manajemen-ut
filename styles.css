@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 | stamp: Kelas Manajemen UT v3, editorial, warm paper, one terracotta accent, red-ink margin note as signature | critique: sloplint run after build, see merge report | waivers: WARN 58 word count waived, long-form study chapters of about 3000 words each and the 51-subject semester map, not a landing screen, one idea per section */
+/* Hallmark v2.0.0 | stamp: Kelas Manajemen UT v3.1 study readability, editorial, warm paper, one terracotta accent, red-ink margin note as signature, 18px chapter text at 1.78 line height, sticky phone chapter jump bar | critique: sloplint run after build, see merge report | waivers: WARN 58 word count waived, long-form study chapters of about 3000 words each and the 51-subject semester map, not a landing screen, one idea per section */
 :root {
   color-scheme: light;
   --paper: #faf5ec;
@@ -6,10 +6,10 @@
   --paper-sunk: #f2ead9;
   --ink: #211a12;
   --ink-soft: #57493a;
-  --ink-faint: #77664c;
+  --ink-faint: #6a583d;
   --line: #ddd0ba;
   --line-strong: #c9b894;
-  --accent: #bc4a1b;
+  --accent: #b24315;
   --accent-deep: #96400f;
   --accent-tint: #f7e3d3;
   --red-ink: #9c2b1e;
@@ -20,7 +20,10 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --topbar-h: 64px;
   --index-w: 232px;
-  --measure: 720px;
+  --measure: 680px;
+  --fs-body: 17px;
+  --fs-read: 18px;
+  --lh-read: 1.78;
 }
 
 [data-theme="dark"] {
@@ -28,9 +31,9 @@
   --paper: #16120d;
   --paper-raised: #201a13;
   --paper-sunk: #241c14;
-  --ink: #f2e9da;
+  --ink: #f0e6d4;
   --ink-soft: #c9bba6;
-  --ink-faint: #96876f;
+  --ink-faint: #aa987c;
   --line: #3a2f22;
   --line-strong: #54432e;
   --accent: #e8793f;
@@ -40,6 +43,10 @@
   --ok: #8fc97f;
   --focus: #8fb8dd;
 }
+
+/* Ukuran teks bacaan, dipilih di bilah atas dan tersimpan di perangkat. */
+[data-textsize="kecil"] { --fs-body: 16px; --fs-read: 16.5px; --lh-read: 1.72; }
+[data-textsize="besar"] { --fs-body: 18px; --fs-read: 20px; --lh-read: 1.82; }
 
 * { box-sizing: border-box; }
 
@@ -54,9 +61,12 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
 }
+
+::selection { background: var(--accent-tint); color: var(--ink); }
 
 h1, h2, h3 {
   font-family: var(--font-display);
@@ -67,14 +77,15 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1 { font-size: 40px; margin: 0 0 12px 0; }
-h2 { font-size: 28px; margin: 0 0 12px 0; }
-h3 { font-size: 20px; margin: 24px 0 8px 0; }
+h1 { font-size: 40px; margin: 0 0 14px 0; }
+h2 { font-size: 30px; margin: 0 0 14px 0; }
+h3 { font-size: 21px; margin: 36px 0 10px 0; }
+h4 { font-size: 18px; margin: 24px 0 8px 0; font-family: var(--font-display); font-weight: 560; }
 
-p { margin: 0 0 16px 0; max-width: var(--measure); }
+p { margin: 0 0 18px 0; max-width: var(--measure); }
 li { max-width: var(--measure); }
-ul, ol { margin: 0 0 16px 0; padding-left: 24px; }
-li { margin-bottom: 8px; }
+ul, ol { margin: 0 0 18px 0; padding-left: 26px; }
+li { margin-bottom: 10px; }
 
 a { color: var(--accent-deep); }
 a:hover { color: var(--accent); }
@@ -87,12 +98,13 @@ a:hover { color: var(--accent); }
 button {
   font-family: var(--font-body);
   font-size: 15px;
+  min-height: 44px;
   cursor: pointer;
   background: var(--paper-raised);
   color: var(--ink);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
-  padding: 8px 16px;
+  padding: 10px 16px;
   transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
@@ -117,11 +129,12 @@ button[aria-pressed="true"] {
 input[type="search"], input[type="text"], textarea {
   font-family: var(--font-body);
   font-size: 16px;
+  min-height: 48px;
   color: var(--ink);
   background: var(--paper-raised);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 12px 14px;
   width: 100%;
 }
 
@@ -136,7 +149,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding: 0 24px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -144,6 +157,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
 .brand {
   font-family: var(--font-display);
+  white-space: nowrap;
   font-size: 20px;
   font-weight: 560;
   color: var(--ink);
@@ -155,8 +169,19 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
+
+.text-size { display: flex; gap: 4px; }
+.text-size button {
+  min-width: 44px;
+  padding: 10px 8px;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.text-size button[data-textsize="kecil"] { font-size: 14px; }
+.text-size button[data-textsize="standar"] { font-size: 16px; }
+.text-size button[data-textsize="besar"] { font-size: 19px; }
 
 .student { color: var(--ink-soft); font-size: 14px; }
 
@@ -246,21 +271,24 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   grid-template-columns: 110px minmax(0, 1fr) auto;
   gap: 16px;
   align-items: baseline;
-  padding: 12px 0;
+  padding: 16px 0;
+  min-height: 56px;
   color: var(--ink);
   text-decoration: none;
 }
 .course-row a:hover { color: var(--accent-deep); }
 .course-row a:hover .course-name { text-decoration: underline; }
 .course-code { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
-.course-name { font-family: var(--font-display); font-weight: 560; font-size: 19px; line-height: 1.25; }
+.course-name { font-family: var(--font-display); font-weight: 560; font-size: 20px; line-height: 1.25; }
 .course-foot { font-size: 13px; color: var(--ink-faint); text-align: right; white-space: nowrap; }
 
 /* ---------- Subject page ---------- */
 .subject { padding-top: 0; }
 
 .back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 16px 0 0 0;
   color: var(--accent);
   font-weight: 600;
@@ -291,8 +319,12 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .index ol { list-style: none; margin: 0; padding: 0; }
 .index li { margin: 0; }
 .index a {
-  display: block;
-  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--ink-soft);
   text-decoration: none;
   border-radius: 8px;
@@ -304,7 +336,32 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
 .chapter { padding-top: 32px; min-width: 0; }
 
-section { padding: 32px 0; border-top: 1px solid var(--line); }
+/* Teks bab: ukuran dan irama untuk membaca lama. */
+.chapter p, .chapter li, .chapter dd, .chapter dt {
+  font-size: var(--fs-read);
+  line-height: var(--lh-read);
+}
+.chapter .margin-note p { font-size: 16px; line-height: 1.65; }
+.chapter .quiz-short, .chapter .hit-source, .chapter .verify,
+.chapter .notes-status, .chapter .steps .check { font-size: 14px; line-height: 1.55; }
+.chapter figcaption { font-size: 15px; line-height: 1.6; }
+.blk { margin-bottom: 8px; }
+.teori { margin-bottom: 28px; }
+.teori-nama { font-family: var(--font-display); font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+.teori-tokoh { font-weight: 400; color: var(--ink-soft); font-size: 16px; }
+.rumus-box { margin-bottom: 28px; }
+.rumus-nama { font-weight: 700; margin-bottom: 8px; }
+.deep-loading {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  color: var(--ink-soft);
+}
+.deep-loading p { margin-bottom: 12px; }
+
+section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 88px; }
+.chapter-sec { border-top: 2px solid var(--line-strong); }
+.chapter-sec > h2 { font-size: 32px; margin-bottom: 20px; }
 section:first-child { border-top: 0; }
 
 .edition-note {
@@ -325,10 +382,23 @@ section:first-child { border-top: 0; }
   line-height: 1.6;
 }
 
-.big-idea p { font-size: 17px; line-height: 1.65; }
+.big-idea p { font-size: var(--fs-read); line-height: var(--lh-read); }
 
 /* Tables: ledger and data */
-.ledger, table.data { width: 100%; border-collapse: collapse; margin: 16px 0 24px 0; }
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 16px 0 24px 0;
+  /* Bayangan tepi kanan sebagai petunjuk tabel bisa digeser. */
+  background:
+    linear-gradient(to right, var(--paper) 30%, transparent) left center / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 30%, transparent) right center / 32px 100% no-repeat local,
+    linear-gradient(to right, var(--line-strong), transparent) left center / 14px 100% no-repeat scroll,
+    linear-gradient(to left, var(--line-strong), transparent) right center / 14px 100% no-repeat scroll;
+}
+.table-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ledger, table.data { width: 100%; border-collapse: collapse; margin: 0; }
+.table-scroll .ledger, .table-scroll table.data { margin: 0; }
 .ledger caption, table.data caption {
   text-align: left;
   font-size: 14px;
@@ -338,18 +408,21 @@ section:first-child { border-top: 0; }
 .ledger th, .ledger td, table.data th, table.data td {
   text-align: left;
   vertical-align: top;
-  padding: 8px 12px 8px 0;
+  padding: 10px 14px 10px 0;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 .ledger th, table.data th { font-weight: 600; }
-.ledger td.num, .ledger th.num, table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-size: 14px; }
+.ledger td.num, .ledger th.num, table.data td.num, table.data th.num { text-align: right; font-family: var(--font-mono); font-size: 15px; font-variant-numeric: tabular-nums; }
 .ledger tr.total td, table.data tr.total td { font-weight: 600; border-top: 1px solid var(--line-strong); }
 
 .formula {
   font-family: var(--font-mono);
-  font-size: 15px;
-  padding: 12px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   margin: 16px 0;
@@ -376,8 +449,9 @@ section:first-child { border-top: 0; }
 
 .margin-note {
   color: var(--red-ink);
-  font-size: 14px;
-  padding: 12px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   margin: 24px 0;
@@ -416,9 +490,12 @@ figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
   background: var(--accent);
 }
 
-.quiz-item { padding: 16px 0; border-top: 1px solid var(--line); }
+.quiz-item { padding: 20px 0; border-top: 1px solid var(--line); }
+.quiz-q { font-weight: 600; }
+.quiz-answer { background: var(--paper-sunk); border-radius: 8px; padding: 16px 20px 4px 20px; margin-top: 12px; }
+.cite-num { min-height: 36px; min-width: 44px; padding: 4px 8px; font-family: var(--font-mono); font-size: 14px; }
 .quiz-item p { margin-bottom: 8px; }
-.quiz-answer { padding-top: 8px; }
+.quiz-answer p { margin-bottom: 12px; }
 .quiz-answer p { margin-bottom: 8px; }
 .quiz-answer[hidden] { display: none; }
 .quiz-short { color: var(--ink-faint); font-size: 13px; }
@@ -453,7 +530,8 @@ footer p { margin-bottom: 8px; }
 .def-list dd .not { color: var(--ink-faint); font-size: 14px; }
 
 .term-list { list-style: none; margin: 0; padding: 0; }
-.term-list li { padding: 8px 0; border-top: 1px solid var(--line); }
+.term-list li { padding: 10px 0; margin-bottom: 0; border-top: 1px solid var(--line); }
+.chapter .term-list li { line-height: 1.5; }
 .term-list li strong { font-family: var(--font-mono); font-size: 14px; }
 
 .notes-area { width: 100%; min-height: 170px; resize: vertical; }
@@ -480,23 +558,66 @@ footer p { margin-bottom: 8px; }
 .subject-nav .next { text-align: right; margin-left: auto; }
 
 details.gaps { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 24px 0; }
-details.gaps summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+details.gaps summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 44px; }
 details.gaps ul { color: var(--ink-soft); }
 
 details.transcript { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 20px; }
-details.transcript summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
-.transcript-body { color: var(--ink-soft); line-height: 1.7; }
+details.transcript summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 44px; }
+.transcript-body { color: var(--ink-soft); }
 .transcript-body p { margin: 0 0 12px; }
 
 @media (max-width: 900px) {
   h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+  .chapter-sec > h2 { font-size: 27px; }
+  .page { padding: 0 20px 56px 20px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .index { position: static; padding-top: 16px; }
-  .index ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  /* Bilah lompat bab: menempel di bawah bilah atas, digeser menyamping,
+     bab yang sedang dibaca tetap terlihat. Bukan tab, bukan kartu. */
+  .index {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 9;
+    padding: 8px 0;
+    margin: 0 -20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .index > p { display: none; }
+  .index ol {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .index ol::-webkit-scrollbar { display: none; }
+  .index li { flex: none; margin: 0; }
+  .index a { white-space: nowrap; padding: 10px 12px; }
+  .index .index-group { display: none; }
+  section { padding: 36px 0; scroll-margin-top: 140px; }
+  .chapter { padding-top: 8px; }
+  .table-scroll table.data, .table-scroll .ledger { min-width: 560px; }
+  .style-row button { flex: 1 1 auto; }
   .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .course-row a { grid-template-columns: 84px minmax(0, 1fr); }
   .course-foot { display: none; }
   .def-list div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 0 12px; gap: 6px; }
+  .brand { font-size: 16px; }
+  .student { display: none; }
+  .topbar-actions { gap: 6px; }
+  .text-size { gap: 3px; }
+  .text-size button { min-width: 40px; padding: 10px 4px; }
+  #themeToggle { padding: 10px 10px; font-size: 14px; }
+  .hero { padding: 24px 0 20px 0; }
+  .semester-num { font-size: 42px; }
+  .course-row a { gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,10 +3,11 @@
 /* ============================================================
    Kelas Manajemen UT v3
    Data ringkasan dimuat dari data.js (window.KMUT_DATA).
-   Data mendalam dimuat dari deep-data.js (window.KMUT_DEEP),
-   keyed by kode: bmp, references, gaps, chapters, quiz.
-   deep-data.js boleh tidak ada: halaman tetap jalan dengan
-   materi ringkasan dan kuis dasar.
+   Data mendalam ada di deep-data.js (window.KMUT_DEEP), keyed by
+   kode: bmp, references, gaps, chapters, quiz. Berkas itu 12,7 MB,
+   jadi tidak dimuat di beranda: ia dimuat saat mata kuliah dibuka,
+   supaya peta semester tampil cepat di ponsel. Kalau muatnya gagal,
+   halaman tetap jalan dengan materi ringkasan dan kuis dasar.
    Halaman mata kuliah adalah satu halaman panjang dengan
    daftar isi menempel, mengikuti prototipe v3. Gaya belajar
    bukan gerbang yang menghalangi; ia hanya menyusun ulang
@@ -21,9 +22,42 @@ const SUBJECTS = ((window.KMUT_DATA && window.KMUT_DATA.subjects) || []).slice()
 const BY_KODE = new Map(SUBJECTS.map((s) => [s.kode, s]));
 const BY_BAHAN = new Map(SUBJECTS.map((s) => [String(s.bahanAjar).toUpperCase(), s.kode]));
 
-/* ---------- Data mendalam ---------- */
-const DEEP = (window.KMUT_DEEP && typeof window.KMUT_DEEP === "object") ? window.KMUT_DEEP : {};
+/* ---------- Data mendalam, dimuat malas ---------- */
+let DEEP = (window.KMUT_DEEP && typeof window.KMUT_DEEP === "object") ? window.KMUT_DEEP : {};
+let deepState = Object.keys(DEEP).length ? "siap" : "belum"; /* belum | memuat | siap | gagal */
+let deepPromise = null;
+let currentKode = null;
 function deepOf(s) { return (s && DEEP[s.kode]) || null; }
+function loadDeep() {
+  if (deepState === "siap") return Promise.resolve(true);
+  if (deepPromise) return deepPromise;
+  deepState = "memuat";
+  deepPromise = new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "deep-data.js?v=302";
+    script.onload = () => {
+      if (window.KMUT_DEEP && typeof window.KMUT_DEEP === "object") {
+        DEEP = window.KMUT_DEEP;
+        deepState = "siap";
+        renderMap();
+        const q = $("#searchInput");
+        if (q && q.value.trim()) applySearch();
+        resolve(true);
+      } else {
+        deepState = "gagal";
+        deepPromise = null;
+        resolve(false);
+      }
+    };
+    script.onerror = () => {
+      deepState = "gagal";
+      deepPromise = null;
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return deepPromise;
+}
 
 /* ---------- Escape dan util ---------- */
 function esc(v) {
@@ -201,6 +235,9 @@ function setTheme(name) {
 }
 
 /* ---------- Tabel dari data terstruktur ---------- */
+function wrapTable(html, caption) {
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escAttr(caption || "Tabel, geser menyamping bila perlu")}">${html}</div>`;
+}
 function tableFromData(data, caption) {
   if (!data) return "";
   if (Array.isArray(data)) {
@@ -208,23 +245,23 @@ function tableFromData(data, caption) {
     if (Array.isArray(data[0])) {
       const head = data[0];
       const rows = data.slice(1);
-      return `<table class="data">${caption ? `<caption>${esc(caption)}</caption>` : ""}
+      return wrapTable(`<table class="data">${caption ? `<caption>${esc(caption)}</caption>` : ""}
         <thead><tr>${head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        <tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`, caption);
     }
     return `<ul>${data.map((x) => `<li>${esc(typeof x === "string" ? x : JSON.stringify(x))}</li>`).join("")}</ul>`;
   }
   if (typeof data === "object") {
     if (Array.isArray(data.kolom) && Array.isArray(data.baris)) {
-      return `<table class="data">${caption ? `<caption>${esc(caption)}</caption>` : ""}
+      return wrapTable(`<table class="data">${caption ? `<caption>${esc(caption)}</caption>` : ""}
         <thead><tr>${data.kolom.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-        <tbody>${data.baris.map((r) => `<tr>${(Array.isArray(r) ? r : [r]).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        <tbody>${data.baris.map((r) => `<tr>${(Array.isArray(r) ? r : [r]).map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`, caption);
     }
     if (Array.isArray(data.baris) && data.baris.length && typeof data.baris[0] === "object") {
       const keys = Object.keys(data.baris[0]);
-      return `<table class="data">${caption ? `<caption>${esc(caption)}</caption>` : ""}
+      return wrapTable(`<table class="data">${caption ? `<caption>${esc(caption)}</caption>` : ""}
         <thead><tr>${keys.map((k) => `<th>${esc(k)}</th>`).join("")}</tr></thead>
-        <tbody>${data.baris.map((r) => `<tr>${keys.map((k) => `<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        <tbody>${data.baris.map((r) => `<tr>${keys.map((k) => `<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>`, caption);
     }
     const entries = Object.entries(data).filter((e) => e[1] != null);
     if (!entries.length) return "";
@@ -724,7 +761,7 @@ function renderSubject(kode) {
   const quizList = deep && deep.quiz && deep.quiz.length ? deep.quiz : s.quiz;
   const teori = deep ? deep.chapters.reduce((n, c) => n + (c.teori || []).length, 0) : 0;
   const rumus = deep ? deep.chapters.reduce((n, c) => n + (c.rumus || []).length, 0) : 0;
-  const bmpLine = !deep ? "Sumber mendalam belum termuat"
+  const bmpLine = !deep ? (deepState === "gagal" ? "Bab mendalam gagal dimuat" : "Bab mendalam sedang dimuat")
     : !deep.bmp ? "Tugas Akhir Program, tanpa BMP"
     : `${deep.bmp.title || ""}, ${deep.bmp.edition || ""}${deep.bmp.year ? ", " + deep.bmp.year : ""}${deep.bmp.author ? ", " + deep.bmp.author : ""}`;
   const editionNote = s.kode === "EKMA4265"
@@ -757,6 +794,9 @@ function renderSubject(kode) {
       </dl>
     </div>
     ${editionNote}
+    ${deep ? "" : deepState === "gagal"
+      ? `<div class="deep-loading" role="status"><p><strong>Bab mendalam gagal dimuat.</strong> Periksa koneksimu, lalu coba lagi. Ringkasan, kuis dasar, audio, dan catatan di halaman ini tetap bisa dipakai.</p><button type="button" id="deepRetry">Muat bab mendalam lagi</button></div>`
+      : `<div class="deep-loading" role="status"><p><strong>Memuat bab mendalam...</strong> Ringkasan di bawah sudah bisa dibaca sambil menunggu.</p></div>`}
     <div class="style-row" id="styleRow">
       <p>Cara belajar</p>
       ${STYLE_IDS.map((id) => `<button type="button" data-style="${id}" aria-pressed="${id === currentStyle ? "true" : "false"}">${STYLES[id].name}</button>`).join("")}
@@ -788,10 +828,15 @@ function renderSubject(kode) {
   </article>`;
   bindSubject(root, s, deep);
   applyStyle(currentStyle);
-  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function bindSubject(root, s, deep) {
+  const retry = $("#deepRetry", root);
+  if (retry) retry.addEventListener("click", () => {
+    deepState = "belum";
+    renderSubject(s.kode);
+    ensureDeepFor(s.kode);
+  });
   $$("#styleRow button[data-style]", root).forEach((btn) => {
     btn.addEventListener("click", () => applyStyle(btn.dataset.style));
   });
@@ -856,6 +901,12 @@ function bindSubject(root, s, deep) {
         if (!link) return;
         indexLinks.forEach((a) => a.classList.remove("is-active"));
         link.classList.add("is-active");
+        if (window.innerWidth <= 900) {
+          /* Geser bilahnya saja. scrollIntoView ikut menggeser halaman
+             dan membatalkan lompatan ke bab yang dituju. */
+          const bar = link.closest("ol");
+          if (bar) bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.clientWidth) / 2, behavior: "smooth" });
+        }
       });
     }, { rootMargin: "-20% 0px -70% 0px" });
     Object.keys(sectionByHash).forEach((id) => {
@@ -873,10 +924,12 @@ function renderMap() {
     if (!bySem.has(s.semester)) bySem.set(s.semester, []);
     bySem.get(s.semester).push(s);
   });
-  const totalCh = SUBJECTS.reduce((n, s) => n + ((DEEP[s.kode] && DEEP[s.kode].chapters.length) || 0), 0);
-  const totalQ = SUBJECTS.reduce((n, s) => n + ((DEEP[s.kode] && DEEP[s.kode].quiz.length) || 0), 0);
-  const sc = $("#statChapters"); if (sc) sc.textContent = totalCh;
-  const sq = $("#statQuiz"); if (sq) sq.textContent = totalQ;
+  if (deepState === "siap") {
+    const totalCh = SUBJECTS.reduce((n, s) => n + ((DEEP[s.kode] && DEEP[s.kode].chapters.length) || 0), 0);
+    const totalQ = SUBJECTS.reduce((n, s) => n + ((DEEP[s.kode] && DEEP[s.kode].quiz.length) || 0), 0);
+    const sc = $("#statChapters"); if (sc) sc.textContent = totalCh;
+    const sq = $("#statQuiz"); if (sq) sq.textContent = totalQ;
+  }
   const ss = $("#statSubjects"); if (ss) ss.textContent = SUBJECTS.length;
   wrap.innerHTML = Array.from(bySem.keys()).sort((a, b) => a - b).map((n) => {
     const meta = SEM_META[n] || {};
@@ -910,16 +963,38 @@ function renderMap() {
 
 /* ---------- Router ---------- */
 let mapNoticePending = false;
+function ensureDeepFor(kode) {
+  if (deepState === "siap" || deepState === "gagal") return;
+  loadDeep().then((ok) => {
+    if (currentKode !== kode || $("#viewSubject").hidden) return;
+    const y = window.scrollY;
+    renderSubject(kode);
+    window.scrollTo({ top: ok ? y : 0, behavior: "auto" });
+  });
+}
 function route() {
-  const m = (location.hash || "#/").match(/^#\/mapel\/([A-Za-z0-9]+)$/);
+  const hash = location.hash || "#/";
+  /* Jangkar di dalam halaman, misalnya #modul-4 dari daftar isi:
+     tetap di halaman yang sama, cukup gulir ke tujuannya. */
+  if (hash.indexOf("#/") !== 0 && hash.length > 1) {
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const m = hash.match(/^#\/mapel\/([A-Za-z0-9]+)$/);
   const rawKode = m ? m[1].toUpperCase() : null;
   const kode = rawKode && !BY_KODE.has(rawKode) && BY_BAHAN.has(rawKode) ? BY_BAHAN.get(rawKode) : rawKode;
   if (m && !BY_KODE.has(kode)) mapNoticePending = true;
   if (m && BY_KODE.has(kode)) {
+    const sameSubject = currentKode === kode && !$("#viewSubject").hidden;
+    currentKode = kode;
     $("#viewMap").hidden = true;
     $("#viewSubject").hidden = false;
     renderSubject(kode);
+    if (!sameSubject) window.scrollTo({ top: 0, behavior: "auto" });
+    ensureDeepFor(kode);
   } else {
+    currentKode = null;
     $("#viewSubject").hidden = true;
     $("#viewMap").hidden = false;
     const notice = $("#mapNotice");
@@ -958,6 +1033,28 @@ if (resetSearch) resetSearch.addEventListener("click", () => {
   applySearch();
   searchInput.focus();
 });
+
+/* ---------- Ukuran teks bacaan ---------- */
+const TEXT_SIZES = ["kecil", "standar", "besar"];
+function setTextSize(id) {
+  if (!TEXT_SIZES.includes(id)) id = "standar";
+  document.documentElement.dataset.textsize = id;
+  try { localStorage.setItem("kmut_textsize", id); } catch (e) { /* abaikan */ }
+  $$(".text-size button[data-textsize]").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.textsize === id ? "true" : "false");
+  });
+}
+$$(".text-size button[data-textsize]").forEach((btn) => {
+  btn.addEventListener("click", () => setTextSize(btn.dataset.textsize));
+});
+setTextSize(document.documentElement.dataset.textsize || "standar");
+
+/* Sentuhan pertama pada baris mata kuliah memulai muatan bab mendalam,
+   jadi halamannya terasa siap saat dibuka. Beranda sendiri tetap ringan. */
+document.addEventListener("pointerdown", (e) => {
+  const a = e.target.closest ? e.target.closest(".course-row a") : null;
+  if (a) loadDeep();
+}, { passive: true });
 
 /* ---------- Mulai ---------- */
 const themeToggle = $("#themeToggle");

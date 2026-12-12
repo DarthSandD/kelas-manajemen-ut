@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light" data-style="baca">
+<html lang="id" data-theme="light" data-style="baca" data-textsize="standar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,7 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=301">
+<link rel="stylesheet" href="styles.css?v=302">
+<script>
+/* Tema dan ukuran teks diterapkan sebelum halaman digambar,
+   supaya tidak ada kedipan terang saat belajar malam. */
+(function () {
+  try {
+    var tema = localStorage.getItem("kelasut-theme");
+    if (tema === "dark" || tema === "light") document.documentElement.dataset.theme = tema;
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+    var ukuran = localStorage.getItem("kmut_textsize");
+    if (ukuran === "kecil" || ukuran === "standar" || ukuran === "besar") document.documentElement.dataset.textsize = ukuran;
+  } catch (e) { /* penyimpanan lokal tidak tersedia, pakai bawaan */ }
+})();
+</script>
 </head>
 <body>
 <noscript><p style="padding:24px;font-family:system-ui">Situs ini memuat materinya dengan JavaScript dari berkas data di perangkat ini. Nyalakan JavaScript untuk membaca bab mendalamnya.</p></noscript>
@@ -18,6 +31,11 @@
   <a class="brand" href="#/" aria-label="Kelas Manajemen UT, kembali ke peta semester">Kelas Manajemen <span>UT</span></a>
   <div class="topbar-actions">
     <span class="student">Tri Adi Setiawan</span>
+    <div class="text-size" role="group" aria-label="Ukuran teks bacaan">
+      <button type="button" data-textsize="kecil" aria-label="Teks lebih kecil" aria-pressed="false">A-</button>
+      <button type="button" data-textsize="standar" aria-label="Teks ukuran standar" aria-pressed="true">A</button>
+      <button type="button" data-textsize="besar" aria-label="Teks lebih besar" aria-pressed="false">A+</button>
+    </div>
     <button id="themeToggle" type="button">Gelap</button>
   </div>
 </header>
@@ -72,7 +90,9 @@
 </footer>
 
 <script src="data.js?v=212"></script>
-<script src="deep-data.js?v=301"></script>
-<script src="app.js?v=301"></script>
+<!-- deep-data.js (bab mendalam, 12,7 MB) sengaja tidak dimuat di sini.
+     app.js memuatnya saat mata kuliah dibuka, supaya peta semester
+     tampil cepat di ponsel. -->
+<script src="app.js?v=302"></script>
 </body>
 </html>
