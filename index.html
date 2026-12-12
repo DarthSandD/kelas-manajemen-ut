@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=302">
+<link rel="stylesheet" href="styles.css?v=303">
 <script>
 /* Tema dan ukuran teks diterapkan sebelum halaman digambar,
    supaya tidak ada kedipan terang saat belajar malam. */
@@ -31,12 +31,14 @@
   <a class="brand" href="#/" aria-label="Kelas Manajemen UT, kembali ke peta semester">Kelas Manajemen <span>UT</span></a>
   <div class="topbar-actions">
     <span class="student">Tri Adi Setiawan</span>
-    <div class="text-size" role="group" aria-label="Ukuran teks bacaan">
-      <button type="button" data-textsize="kecil" aria-label="Teks lebih kecil" aria-pressed="false">A-</button>
-      <button type="button" data-textsize="standar" aria-label="Teks ukuran standar" aria-pressed="true">A</button>
-      <button type="button" data-textsize="besar" aria-label="Teks lebih besar" aria-pressed="false">A+</button>
+    <div class="reader-controls">
+      <div class="text-size" role="group" aria-label="Ukuran teks bacaan">
+        <button type="button" data-textsize="kecil" aria-label="Teks lebih kecil" aria-pressed="false">A-</button>
+        <button type="button" data-textsize="standar" aria-label="Teks ukuran standar" aria-pressed="true">A</button>
+        <button type="button" data-textsize="besar" aria-label="Teks lebih besar" aria-pressed="false">A+</button>
+      </div>
+      <button id="themeToggle" type="button">Gelap</button>
     </div>
-    <button id="themeToggle" type="button">Gelap</button>
   </div>
 </header>
 
@@ -44,25 +46,39 @@
   <!-- Beranda / peta semester -->
   <section id="viewMap" class="view">
     <div class="hero">
-      <h1>Kelas Manajemen UT</h1>
-      <p>Seluruh S1 Manajemen, ditulis mendalam modul demi modul dari Daftar Pustaka BMP-nya.</p>
-      <a class="hero-action" href="#semesterList">Lihat peta semester</a>
-      <dl class="facts">
-        <div><dt>Posisi sekarang</dt><dd>Semester 4 dari 8</dd></div>
-        <div><dt>Total beban kurikulum</dt><dd>144 sks</dd></div>
-        <div><dt>Mata kuliah</dt><dd><span id="statSubjects">51</span>, semua dengan bab mendalam</dd></div>
-        <div><dt>Bab mendalam</dt><dd><span id="statChapters">440</span> bab, <span id="statQuiz">510</span> soal uji diri</dd></div>
-      </dl>
-
-      <div class="hero-search">
-        <label class="search-label" for="searchInput">Cari mata kuliah</label>
-        <div class="search-box">
-          <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="Ketik nama atau kode, misalnya: keuangan, EMBS4210, riset operasi">
+      <div class="hero-main">
+        <h1>Belajar satu modul, sampai benar-benar paham.</h1>
+        <p class="hero-lede">Seluruh perjalanan S1 Manajemen Universitas Terbuka, ditulis mendalam modul demi modul dari Daftar Pustaka BMP-nya. Teori, penurunan rumus, soal kerja, dan jebakan ujian dalam satu halaman yang tenang.</p>
+        <div class="hero-search">
+          <label class="search-label" for="searchInput">Cari mata kuliah</label>
+          <div class="search-box">
+            <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="Nama atau kode, misalnya keuangan atau EMBS4210">
+          </div>
+          <p class="search-hint" id="searchHint" aria-live="polite"></p>
         </div>
-        <p class="search-hint" id="searchHint" aria-live="polite"></p>
+        <div class="hero-links">
+          <a class="hero-action" href="#semester-4">Lanjut Semester 4</a>
+          <a class="hero-secondary" href="#semesterList">Lihat peta semester</a>
+        </div>
       </div>
-
-      <p><a href="uas/uas.html">UAS Prep Pack: 8 semester, 51 mata kuliah, 612 soal latihan, simulasi UAS</a></p>
+      <aside class="desk-panel" aria-label="Posisi belajar sekarang">
+        <p class="desk-label">Posisi sekarang</p>
+        <p class="desk-semester">Semester 4 <span>dari 8</span></p>
+        <div class="journey" role="img" aria-label="Semester 4 dari 8 semester">
+          <span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span><span></span><span></span>
+        </div>
+        <dl class="facts">
+          <div><dt>Total beban</dt><dd>144 sks</dd></div>
+          <div><dt>Mata kuliah</dt><dd><span id="statSubjects">51</span> mata kuliah</dd></div>
+          <div><dt>Bab mendalam</dt><dd><span id="statChapters">440</span> bab</dd></div>
+          <div><dt>Uji diri</dt><dd><span id="statQuiz">510</span> soal</dd></div>
+        </dl>
+        <a class="uas-entry" href="uas/uas.html">
+          <span class="uas-title">UAS Prep Pack</span>
+          <span class="uas-meta">612 soal latihan dan simulasi UAS untuk 51 mata kuliah. Buka saat musim ujian dekat.</span>
+          <span class="uas-go">Buka Prep Pack</span>
+        </a>
+      </aside>
     </div>
 
     <p id="mapNotice" class="map-notice" hidden>Mata kuliah itu tidak ditemukan, ini peta lengkapnya.</p>
@@ -93,6 +109,6 @@
 <!-- deep-data.js (bab mendalam, 12,7 MB) sengaja tidak dimuat di sini.
      app.js memuatnya saat mata kuliah dibuka, supaya peta semester
      tampil cepat di ponsel. -->
-<script src="app.js?v=302"></script>
+<script src="app.js?v=303"></script>
 </body>
 </html>

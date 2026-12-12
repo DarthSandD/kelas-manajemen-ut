@@ -424,8 +424,8 @@ function renderVisual(v) {
 
 /* ---------- Blok-blok bab ---------- */
 function teoriHTML(t) {
-  const head = esc(t.nama || "") + (t.tokoh ? ` <span class="teori-tokoh">${esc(t.tokoh)}${t.tahun ? ", " + esc(t.tahun) : ""}</span>` : "");
-  let out = `<div class="teori"><p class="teori-nama">${head}</p><p>${fmt(t.penjelasan)}</p>`;
+  const tokoh = t.tokoh ? `<p class="teori-tokoh">${esc(t.tokoh)}${t.tahun ? ", " + esc(t.tahun) : ""}</p>` : "";
+  let out = `<div class="teori"><p class="teori-nama">${esc(t.nama || "")}</p>${tokoh}<p>${fmt(t.penjelasan)}</p>`;
   if (t.asumsi) out += `<p><strong>Asumsi:</strong> ${fmt(t.asumsi)}</p>`;
   if (t.batasan) out += `<p><strong>Batasan:</strong> ${fmt(t.batasan)}</p>`;
   if (t.kenapa_penting) out += `<p class="teori-penting"><strong>Kenapa penting:</strong> ${fmt(t.kenapa_penting)}</p>`;
@@ -489,10 +489,10 @@ function soalHTML(item, idx) {
 
 function jebakanHTML(list) {
   if (!list || !list.length) return "";
-  return `<h3>Jebakan yang sering keluar</h3><ol>${list.map((j) => {
+  return `<h3>Jebakan yang sering keluar</h3><ol class="jebakan-list">${list.map((j) => {
     if (typeof j === "string") return `<li>${fmt(j)}</li>`;
     const head = j.kesalahan || j.jebakan || "";
-    return `<li>${head ? `<strong>${fmt(head)}</strong> ` : ""}${j.yang_benar ? `Yang benar: ${fmt(j.yang_benar)} ` : ""}${j.alasan ? `Alasan: ${fmt(j.alasan)}` : ""}</li>`;
+    return `<li>${head ? `<strong class="jebakan-head">${fmt(head)}</strong>` : ""}${j.yang_benar ? `<span class="jebakan-benar"><span>Yang benar</span>${fmt(j.yang_benar)}</span>` : ""}${j.alasan ? `<span class="jebakan-alasan"><span>Alasan</span>${fmt(j.alasan)}</span>` : ""}</li>`;
   }).join("")}</ol>`;
 }
 
@@ -549,7 +549,8 @@ function chapterHTML(ch, refs) {
     }).join("")}</ul>` });
   }
   return `<section class="chapter-sec" id="modul-${ch.modul_no}">
-    <h2>Modul ${ch.modul_no}: ${esc(ch.modul_title)}</h2>
+    <p class="chapter-kicker">Modul ${ch.modul_no}</p>
+    <h2>${esc(ch.modul_title)}</h2>
     ${blocks.map((b) => `<div class="blk" data-kind="${b.kind}">${b.html}</div>`).join("")}
   </section>`;
 }
@@ -656,7 +657,7 @@ function sourcesHTML(s, deep) {
 function quizHTML(s, list) {
   const items = (list || s.quiz || []).map((q, qi) => `
     <div class="quiz-item">
-      <p class="quiz-q">${qi + 1}. ${esc(q.q)}</p>
+      <p class="quiz-q"><span class="quiz-num">${qi + 1}</span><span>${esc(q.q)}</span></p>
       <button type="button" class="quiz-btn" aria-expanded="false">Lihat jawaban dan alasan</button>
       <div class="quiz-answer" hidden><p>${fmt(q.a)}</p>${qi < 3 ? `<p class="quiz-short">Jawaban singkat, dipertahankan persis dari edisi ringkasan.</p>` : ""}</div>
     </div>`).join("");
@@ -768,19 +769,20 @@ function renderSubject(kode) {
     ? `<aside class="edition-note"><p><strong>Catatan edisi:</strong> daftar topik di atas mengikuti BMP Edisi 1, sedangkan Bab Mendalam di bawah mengikuti BMP Edisi 3 (2022). Audit Kualitas tidak lagi menjadi modul di Edisi 3, digantikan Pengendalian Kualitas Statistik, Six Sigma, dan Lean.</p></aside>` : "";
   const chapters = deep ? deep.chapters : [];
   const indexItems = [`<li><a href="#pembuka">Pembuka</a></li>`]
-    .concat(chapters.map((ch) => `<li><a href="#modul-${ch.modul_no}">Modul ${ch.modul_no}: ${esc(ch.modul_title)}</a></li>`))
+    .concat(chapters.map((ch) => `<li><a href="#modul-${ch.modul_no}" aria-label="Modul ${ch.modul_no}: ${escAttr(ch.modul_title)}"><span class="index-short">Modul ${ch.modul_no}</span><span class="index-full">Modul ${ch.modul_no}: ${esc(ch.modul_title)}</span></a></li>`))
     .concat([
       `<li class="index-group">Latihan dan sumber</li>`,
       `<li><a href="#uji-diri">Uji diri</a></li>`,
       `<li><a href="#sumber">Sumber</a></li>`,
-      `<li><a href="#tanya">Tanya materi ini</a></li>`,
+      `<li><a href="#tanya">Tanya</a></li>`,
       `<li><a href="#audioSec">Audio</a></li>`,
-      `<li><a href="#catatan">Catatan saya</a></li>`
+      `<li><a href="#catatan">Catatan</a></li>`
     ]).join("");
   const root = $("#subjectContent");
   root.innerHTML = `<article class="subject">
     <a class="back-link" href="#/">Kembali ke peta semester</a>
-    <div class="hero">
+    <div class="hero subject-hero">
+      <p class="hero-kicker">${esc(s.kode)} <span>Semester ${s.semester}</span></p>
       <h1>${esc(s.nama)}</h1>
       <p>${esc(firstSentence(s.bigIdea))}</p>
       <dl class="facts">
@@ -941,10 +943,10 @@ function renderMap() {
         <a href="#/mapel/${s.kode}">
           <span class="course-code">${esc(s.kode)}</span>
           <span class="course-name">${esc(s.nama)}</span>
-          <span class="course-foot">${s.sks === 0 ? "tanpa beban sks" : s.sks + " sks"}${bab ? ", " + bab + " bab" : ""}</span>
+          <span class="course-foot">${s.sks === 0 ? "tanpa beban sks" : s.sks + " sks"}${bab ? ", " + bab + " bab" : ""}<span class="course-go" aria-hidden="true">Buka</span></span>
         </a></li>`;
     }).join("");
-    return `<article class="semester" data-semester="${n}">
+    return `<article class="semester${n === 4 ? " is-current" : ""}" id="semester-${n}" data-semester="${n}">
       <div class="semester-head">
         <div class="semester-num" aria-hidden="true">${n}</div>
         <div>

@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 | stamp: Kelas Manajemen UT v3.1 study readability, editorial, warm paper, one terracotta accent, red-ink margin note as signature, 18px chapter text at 1.78 line height, sticky phone chapter jump bar | critique: sloplint run after build, see merge report | waivers: WARN 58 word count waived, long-form study chapters of about 3000 words each and the 51-subject semester map, not a landing screen, one idea per section */
+/* Hallmark v2.0.0 | stamp: Kelas Manajemen UT v303 study-desk refinement, editorial, warm paper, one terracotta accent, red-ink margin note as signature, 18px chapter text at 1.78 line height, sticky phone chapter jump bar | critique: sloplint run after build, see merge report | waivers: WARN 58 word count waived, long-form study chapters of about 3000 words each and the 51-subject semester map, not a landing screen, one idea per section */
 :root {
   color-scheme: light;
   --paper: #faf5ec;
@@ -9,7 +9,7 @@
   --ink-faint: #6a583d;
   --line: #ddd0ba;
   --line-strong: #c9b894;
-  --accent: #b24315;
+  --accent: #a53d11;
   --accent-deep: #96400f;
   --accent-tint: #f7e3d3;
   --red-ink: #9c2b1e;
@@ -624,3 +624,258 @@ details.transcript summary { cursor: pointer; font-weight: 600; padding: 14px 0;
   html { scroll-behavior: auto; }
   * { transition: none; }
 }
+
+/* ---------- Refinement v303: meja belajar, bukan dokumen beige ----------
+   Signature: catatan margin tinta merah. Chrome tenang, isi yang bicara. */
+:root {
+  --paper: #f7efe1;
+  --paper-raised: #fffaf0;
+  --paper-sunk: #efe3cd;
+  --ink: #241a10;
+  --ink-soft: #55432f;
+  --ink-faint: #665236;
+  --line: #ddcdaa;
+  --line-strong: #bfa678;
+  --shadow-soft: 0 18px 44px rgba(74, 48, 18, 0.10);
+  --shadow-lift: 0 8px 24px rgba(74, 48, 18, 0.10);
+}
+[data-theme="dark"] {
+  --paper: #17120d;
+  --paper-raised: #221a12;
+  --paper-sunk: #2a2015;
+  --ink: #f3e8d5;
+  --ink-soft: #d2c0a4;
+  --ink-faint: #b7a07e;
+  --line: #403322;
+  --line-strong: #665134;
+  --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.34);
+  --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+body {
+  background:
+    radial-gradient(900px 420px at 12% -80px, var(--accent-tint), transparent 62%),
+    var(--paper);
+}
+.topbar {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line-strong);
+}
+.brand { letter-spacing: -0.01em; }
+.reader-controls {
+  display: flex; align-items: stretch; gap: 2px;
+  padding: 3px; border: 1px solid var(--line-strong); border-radius: 12px;
+  background: var(--paper-sunk);
+}
+.reader-controls button {
+  border: 0; background: transparent; border-radius: 9px; min-height: 44px;
+  box-shadow: none;
+}
+.reader-controls button:hover { background: var(--paper-raised); }
+.reader-controls button[aria-pressed="true"] {
+  background: var(--paper-raised); color: var(--accent-deep);
+  box-shadow: var(--shadow-lift);
+}
+.text-size { gap: 2px; }
+#themeToggle { border-left: 1px solid var(--line-strong); border-radius: 0 9px 9px 0; font-weight: 600; }
+
+/* Beranda */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
+  gap: clamp(32px, 5vw, 72px); align-items: start;
+  padding: clamp(40px, 6vw, 76px) 0 48px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.hero-kicker {
+  color: var(--accent-deep); font-weight: 700; font-size: 15px;
+  margin-bottom: 14px;
+}
+.hero-kicker span { color: var(--ink-faint); font-weight: 600; }
+.hero h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -0.025em; max-width: 11ch; }
+.hero-lede { font-size: 20px; line-height: 1.65; color: var(--ink-soft); max-width: 620px; }
+.hero-search { max-width: 620px; margin-top: 34px; }
+.search-label { font-family: var(--font-body); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.search-box input {
+  min-height: 58px; border-radius: 14px; padding: 14px 18px; font-size: 17px;
+  background: var(--paper-raised); box-shadow: var(--shadow-lift);
+}
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.hero-action { margin-top: 0; padding: 14px 22px; border-radius: 12px; box-shadow: var(--shadow-lift); }
+.hero-secondary { font-weight: 700; text-underline-offset: 4px; }
+.desk-panel {
+  background: var(--paper-raised); color: var(--ink); border: 1px solid transparent;
+  border-radius: 20px; padding: 24px; box-shadow: var(--shadow-soft);
+}
+.desk-label { color: var(--ink-faint); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.desk-semester { font-family: var(--font-display); font-size: 38px; font-weight: 700; line-height: 1.05; margin-bottom: 16px; }
+.desk-semester span { font-size: 19px; color: var(--ink-soft); font-weight: 560; }
+.journey { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 22px; }
+.journey span { height: 8px; border-radius: 99px; background: var(--paper-sunk); border: 1px solid var(--line); }
+.journey .done { background: var(--accent); border-color: var(--accent); }
+.journey .now { background: var(--paper-raised); border: 2px solid var(--accent); }
+.desk-panel .facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.desk-panel .facts div { display: block; padding: 12px 0; }
+.desk-panel .facts dt { font-size: 13px; font-weight: 600; }
+.desk-panel .facts dd { font-family: var(--font-display); font-size: 21px; font-weight: 700; margin-top: 2px; }
+.uas-entry {
+  display: block; margin-top: 20px; padding: 18px; border-radius: 14px;
+  background: var(--paper-sunk); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line);
+}
+.uas-entry:hover { border-color: var(--accent); }
+.uas-title { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.uas-meta { display: block; color: var(--ink-soft); font-size: 15px; line-height: 1.55; margin: 6px 0 12px; }
+.uas-go { color: var(--accent-deep); font-weight: 700; }
+
+/* Peta semester */
+.semester { padding: 44px 0; scroll-margin-top: 88px; }
+.semester.is-current {
+  background: var(--paper-raised); color: var(--ink); border: 1px solid transparent;
+  border-radius: 20px; padding: 32px; margin: 28px 0; box-shadow: var(--shadow-soft);
+}
+.semester-head { gap: 20px; align-items: center; }
+.semester-num { font-size: 68px; }
+.semester-title { font-size: 34px; letter-spacing: -0.02em; }
+.semester-status { color: var(--accent-deep); }
+.is-current .semester-status::after { content: " - kamu di sini"; color: var(--red-ink); }
+.course-list { margin-top: 22px; }
+.course-row a {
+  grid-template-columns: 118px minmax(0, 1fr) auto; padding: 18px 14px;
+  border-radius: 12px; align-items: center;
+}
+.course-row a:hover, .course-row a:focus-visible { background: var(--paper-sunk); color: var(--ink); }
+.course-row a:hover .course-name { text-decoration: none; color: var(--accent-deep); }
+.course-code { font-size: 13px; font-weight: 600; }
+.course-name { font-size: 21px; }
+.course-foot { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.course-go { color: var(--accent-deep); font-weight: 700; opacity: 0; }
+.course-row a:hover .course-go, .course-row a:focus-visible .course-go { opacity: 1; }
+
+/* Halaman mata kuliah */
+.subject-hero { display: block; padding-top: 34px; }
+.subject-hero h1 { max-width: 16ch; }
+.subject-hero .facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0 28px; max-width: 980px;
+}
+.style-row { gap: 8px; padding: 18px 0; }
+.style-row button { border-radius: 99px; padding: 10px 18px; }
+#styleNote { flex-basis: 100%; margin: 4px 0 0; }
+.index a { border-left: 3px solid transparent; border-radius: 0 10px 10px 0; }
+.index a.is-active { border-left-color: var(--accent); background: var(--accent-tint); }
+.index-short { display: none; }
+.chapter-sec { border-top: 0; padding-top: 56px; }
+.chapter-kicker {
+  color: var(--accent-deep); font-weight: 800; font-size: 16px; margin-bottom: 8px;
+}
+.chapter-sec > h2 {
+  font-size: clamp(34px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.02em;
+  max-width: 18ch; margin-bottom: 30px; padding-bottom: 22px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.blk { margin-bottom: 38px; }
+.blk > h3 {
+  font-family: var(--font-body); font-size: 17px; font-weight: 800;
+  color: var(--accent-deep); margin: 0 0 18px;
+}
+.teori {
+  padding: 24px 0 4px 0; border-top: 1px solid var(--line);
+  margin-bottom: 34px;
+}
+.teori-nama { font-size: 25px; line-height: 1.25; margin-bottom: 2px; }
+.teori-tokoh { color: var(--ink-faint); font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+.teori-penting { background: var(--paper-sunk); border-radius: 12px; padding: 16px 18px; }
+.rumus-box {
+  background: var(--paper-raised); color: var(--ink); border: 1px solid transparent;
+  border-radius: 16px; padding: 24px; margin-bottom: 30px; box-shadow: var(--shadow-lift);
+}
+.rumus-nama { font-family: var(--font-display); font-size: 22px; }
+.formula {
+  background: var(--paper-sunk); border: 0; border-radius: 12px;
+  padding: 18px; font-size: 17px; font-weight: 600;
+}
+.steps li::before { background: var(--accent-tint); color: var(--accent-deep); font-weight: 700; }
+.jebakan-list { list-style: none; padding: 0; counter-reset: jebakan; }
+.jebakan-list li {
+  counter-increment: jebakan; position: relative;
+  padding: 20px 20px 20px 58px; margin-bottom: 14px;
+  background: var(--paper-raised); border: 1px solid var(--line); border-radius: 14px;
+}
+.jebakan-list li::before {
+  content: counter(jebakan); position: absolute; left: 18px; top: 20px;
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red-ink); color: var(--paper-raised);
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+}
+.jebakan-head { display: block; margin-bottom: 8px; }
+.jebakan-benar, .jebakan-alasan { display: block; margin-top: 8px; }
+.jebakan-benar > span, .jebakan-alasan > span {
+  display: inline-block; min-width: 82px; color: var(--accent-deep); font-weight: 800; font-size: 14px;
+}
+.margin-note {
+  border: 0; border-left: 4px solid var(--red-ink); border-radius: 0 14px 14px 0;
+  background: color-mix(in srgb, var(--accent-tint) 55%, var(--paper-raised));
+  padding: 20px 22px; margin: 34px 0;
+  font-family: var(--font-display); font-size: 19px;
+}
+.chapter .margin-note p { font-size: 19px; line-height: 1.6; }
+.note-label { color: var(--red-ink); }
+.quiz-item {
+  border: 1px solid var(--line); border-radius: 16px; background: var(--paper-raised);
+  padding: 24px; margin-bottom: 16px;
+}
+.quiz-q { display: flex; gap: 16px; align-items: flex-start; font-size: var(--fs-read); line-height: 1.55; }
+.quiz-num {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--paper-raised); font-family: var(--font-mono); font-size: 15px;
+}
+.quiz-btn { border-radius: 99px; margin-left: 50px; font-weight: 700; }
+.quiz-answer { margin-left: 50px; }
+.ask-box input { border-radius: 12px; }
+footer { margin-top: 56px; padding: 36px 0 44px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 36px; }
+  .hero h1 { max-width: 12ch; }
+  .desk-panel { padding: 22px; }
+  .semester.is-current { padding: 24px 18px; margin-left: -6px; margin-right: -6px; }
+  .index {
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(14px);
+    mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 28px), transparent);
+  }
+  .index ol { padding: 0 22px; scroll-padding-inline: 22px; }
+  .index a { border-left: 0; border-radius: 99px; padding: 10px 14px; }
+  .index a.is-active { background: var(--accent); color: var(--paper-raised); }
+  .index-short { display: inline; }
+  .index-full { display: none; }
+  .chapter-sec { padding-top: 42px; }
+  .rumus-box { padding: 20px 16px; }
+  .quiz-item { padding: 20px 16px; }
+  .quiz-btn, .quiz-answer { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 0 10px; gap: 8px; }
+  .brand { font-size: 15px; }
+  .reader-controls button { min-width: 44px; padding: 10px 6px; }
+  #themeToggle { min-width: 58px; font-size: 14px; }
+  .hero h1 { font-size: 42px; }
+  .hero-lede { font-size: 18px; }
+  .desk-panel .facts { grid-template-columns: 1fr 1fr; }
+  .course-row a { grid-template-columns: 82px minmax(0, 1fr); padding: 16px 8px; }
+  .course-foot { display: none; }
+  .semester-num { font-size: 52px; }
+  .teori { padding-left: 0; }
+  .jebakan-list li { padding-left: 52px; }
+}
+
+/* Critique round 1 fixes */
+.hero h1 { max-width: 13ch; }
+.subject-hero .facts div { display: block; padding: 14px 0; }
+.subject-hero .facts dt { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.subject-hero .facts dd { font-weight: 600; line-height: 1.5; }
+@media (max-width: 640px) {
+  .hero h1 { max-width: 11ch; }
+}
+.course-list li, .index li, .term-list li, .jebakan-list li { max-width: none; }
+.semester-list, .semester { max-width: none; }
